@@ -1,0 +1,56 @@
+// plasma.xbox — Xbox services platform backend built on the public PC Microsoft GDK.
+//
+// The AUTHORED manifest, kept in source next to the plugin. It declares identity, compatibility,
+// what to load and what to ship. Component hashes and sizes are NOT here: the packaging step
+// computes those and emits them into the published manifest that ships inside the .plpkg.
+//
+// Field reference and validation rules: Docs/PluginPackageManagerPlan.html §05.
+
+PackageInfo
+{
+	// ---- identity -------------------------------------------------------------
+	string %Id{"plasma.xbox"}
+	string %Version{"1.0.0"}
+	string %Publisher{"PlasmaTechnology"}
+	string %License{"MIT"}
+	string %Homepage{"https://plasmagameengine.com"}
+
+	// ---- compatibility --------------------------------------------------------
+	// Must equal plSdkVersion::GetAbiTag() of the engine these binaries were built
+	// against. The build configuration is part of it - a Development and a Shipping
+	// build do not share a binary interface.
+	string %MinEngineVersion{"0.13.0"}
+	string %MaxEngineVersion{""}
+	string %AbiTag{"win64-msvc19-0.13.0-abi7-dev"}
+
+	// ---- presentation ---------------------------------------------------------
+	// The SDK requirement leads the description: the plugin cannot build or run without
+	// a Microsoft GDK the developer installs.
+	string %DisplayName{"Xbox (GDK)"}
+	string %Category{"Networking"}
+	string %Description{"Xbox services platform backend for Platform Services on Windows: Xbox sign-in, achievements, title-managed stats, leaderboards, friends, rich presence, the system UI, Microsoft Store licences and DLC, and Xbox cloud saves.
+
+The Microsoft GDK is not redistributed. To build, install the PC GDK (October 2026 or newer) so GameDKCoreLatest points at it, or set GDK_ROOT. To run, libHttpClient.dll and XCurl.dll from that GDK must sit beside the game executable and Gaming Services must be installed on the PC.
+
+Configure the title in RuntimeConfigs/PlatformServices.ddl (backend block 'xbox': TitleId, Scid, MsaAppId) and list 'xbox' first in the backend order."}
+	string %Icon{""}
+	string %Banner{""}
+
+	// ---- binaries -------------------------------------------------------------
+	// Runtime only: no editor plugin and no editor-engine-process plugin. The store
+	// backend is never initialised in tool processes anyway.
+	// PackageDependencies names the GDK DLLs the plugin imports; they are the developer's
+	// to provide and are not shipped here.
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plXboxPlugin"}
+	string %PackageDependencies{"libHttpClient","XCurl"}
+
+	// ---- dependencies ---------------------------------------------------------
+	// None resolvable through the registry. It binds to GameEngine (PlatformServices,
+	// SaveGame) and to the developer's Microsoft GDK.
+
+	// ---- components -----------------------------------------------------------
+	Component { string %Name{"manifest"} string %Platform{"any"} }
+	Component { string %Name{"runtime-win64"} string %Platform{"win64"} }
+}

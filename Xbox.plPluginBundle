@@ -1,0 +1,24 @@
+// for a description of the options see:
+// https://plengine.net/pages/docs/editor/editor-plugins.html
+
+PluginInfo
+{
+	string %DisplayName{"Xbox (GDK)"}
+	string %Category{"Gameplay"}
+	// The declared support window, not the binary-compatibility gate - that is the package's AbiTag.
+	string %MinEngineVersion{"0.13.0"}
+	string %MaxEngineVersion{""}
+	string %Icon{""}
+	string %Banner{""}
+	string %Description{"Xbox services platform backend: Xbox sign-in, achievements, stats, leaderboards, friends, presence, system UI, Microsoft Store licences and DLC, and Xbox cloud saves. Requires the PC Microsoft GDK to build, and libHttpClient.dll and XCurl.dll from it beside the game to run."}
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plXboxPlugin"}
+	string %PackageDependencies{"libHttpClient","XCurl"}
+	string %RequiredPlugins{}
+	// Only one platform backend package can be active in a project.
+	string %ExclusiveFeatures{"PlatformBackend"}
+	string %EnabledInTemplates{}
+	string %ImporterFileTypes{}
+	string %PlasmaBuildTargetName{"XboxPlugin"}
+}
